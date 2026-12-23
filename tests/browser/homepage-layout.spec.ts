@@ -70,3 +70,22 @@ test("phone dashboard can be panned and expanded with a visible control", async 
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Expand dashboard", exact: true })).toBeFocused();
 });
+
+test("a phone visitor can always reach the consultation request", async ({ page, context }, testInfo) => {
+  test.skip(testInfo.project.name !== "phone");
+  await context.addInitScript(() => localStorage.removeItem("rm-consent"));
+  await page.setViewportSize({ width: 390, height: 664 });
+  await page.goto("/");
+  await page.waitForFunction(() => document.documentElement.dataset.ready === "true");
+  const opening = page.locator(".home-actions .button");
+  const button = (await opening.boundingBox())!;
+  const cookies = (await page.locator(".cookie-panel").boundingBox())!;
+  expect(button.y + button.height).toBeLessThanOrEqual(cookies.y);
+  await page.getByRole("button", { name: "Reject optional" }).click();
+  const fixed = page.locator(".mobile-cta");
+  await expect(fixed).toBeHidden();
+  await page.evaluate(() => scrollTo(0, innerHeight * 4));
+  await expect(fixed).toBeVisible();
+  await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+  await expect(fixed).toBeHidden();
+});

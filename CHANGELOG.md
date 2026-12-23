@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-23 — Consultation request within reach on phones
+
+- The homepage opening is shorter, so its request button shows above the cookie choice on a phone.
+- The fixed request button now also shows on the homepage, between the opening and the footer, once the cookie choice is made.
+
 ## 2026-10-01 — Directory cards and dashboard service coverage
 
 - Follow-up: reduced directory section spacing, added explanatory headings, aligned service-card text and separated the bottom links. Service-selection guidance uses two columns on desktop and one on phones.
