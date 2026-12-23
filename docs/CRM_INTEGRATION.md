@@ -44,6 +44,10 @@ The server sends a private bearer token. Its receiver capability binds only to a
 
 The updated website hashes a client attempt UUID into the 64-hex submission ID. Receiver uniqueness is tenant/config/submission ID plus normalized payload hash. Unchanged replay returns the receipt; changed payload under the same ID returns 409. Older clients without the header keep the original same-day content key, with its next-day duplicate/same-day-collapse limitations. The new memory-only attempt survives same-form-session retries across midnight; it does not restore a draft after page reload.
 
+In `crm` mode the payload also carries optional `page`, `landingPage` (paths only) and `referrer` (host only), at most 200 characters each. They are left out of the changed-payload check.
+
+The receiver is `POST /api/v1/intake/ready-margin` in Ready Margin's app (`gsmnyc/ready-margin-app`), with `CRM_INTAKE_TOKEN` equal to this site's `LEAD_WEBHOOK_TOKEN`. If it cannot take an enquiry and `GOOGLE_APPS_SCRIPT_URL` is set, that receiver gets it instead. An enquiry can then arrive in both places when only the app's answer was lost.
+
 ## Receipt
 
 ```json

@@ -93,3 +93,29 @@ test('body reading respects an already aborted delivery deadline', async () => {
   const controller=new AbortController();controller.abort();
   await assert.rejects(readEnquiryBody(new Response(new ReadableStream()),4096,5000,controller.signal),EnquiryBodyTimeout);
 });
+test('a CRM failure uses the backup receiver, and only the CRM learns where the enquiry came from', async () => {
+  const keys=['LEAD_WEBHOOK_URL','LEAD_WEBHOOK_TOKEN','LEAD_WEBHOOK_MODE','GOOGLE_APPS_SCRIPT_URL'];
+  const saved=Object.fromEntries(keys.map(k=>[k,process.env[k]])),originalFetch=globalThis.fetch,originalError=console.error,logged=[];
+  try{
+    console.error=(...parts)=>logged.push(JSON.stringify(parts));
+    process.env.LEAD_WEBHOOK_URL='https://receiver.example.invalid/api/v1/intake/ready-margin';
+    process.env.LEAD_WEBHOOK_TOKEN='test-private-secret';process.env.LEAD_WEBHOOK_MODE='crm';
+    process.env.GOOGLE_APPS_SCRIPT_URL='https://script.example.invalid/exec';
+    const input={name:'QA Operator',business:'QA Restaurant',email:'qa@example.invalid',consent:true,page:'/contact',landingPage:'/',referrer:'search.example.invalid'};
+    const invoke=()=>POST(new Request('https://site.example.invalid/api/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(input)}));
+    let calls=[],backupOk=true;
+    globalThis.fetch=async(url,options)=>{
+      const body=JSON.parse(options.body);calls.push({host:new URL(url).host,body,headers:options.headers});
+      return new URL(url).host==='receiver.example.invalid'?new Response('{}',{status:500}):Response.json({ok:backupOk});
+    };
+    assert.equal((await invoke()).status,200);
+    assert.deepEqual(calls.map(c=>c.host),['receiver.example.invalid','script.example.invalid']);
+    assert.equal(calls[0].body.page,'/contact');assert.equal(calls[0].body.referrer,'search.example.invalid');
+    assert.equal(calls[1].body.company,'QA Restaurant');assert.equal(calls[1].body.page,undefined);
+    assert.equal(calls[1].headers.Authorization,undefined);assert(!JSON.stringify(calls[1]).includes('test-private-secret'));
+    backupOk=false;assert.equal((await invoke()).status,502);
+    calls=[];globalThis.fetch=async(url,options)=>{calls.push(1);const p=JSON.parse(options.body);return new Response(JSON.stringify({ok:true,receiptId:id,submissionId:p.submissionId,created:true}),{status:201});};
+    assert.equal((await invoke()).status,200);assert.equal(calls.length,1);
+    assert(logged.length>=3);assert(!logged.join().includes('qa@example.invalid')&&!logged.join().includes('QA Operator'));
+  }finally{globalThis.fetch=originalFetch;console.error=originalError;for(const k of keys){if(saved[k]===undefined)delete process.env[k];else process.env[k]=saved[k];}}
+});

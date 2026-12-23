@@ -6,6 +6,7 @@ import type { Settings } from "@/lib/content";
 import { track } from "@/lib/analytics";
 import { leadSchema, type Lead } from "@/lib/forms";
 import { nextEnquiryAttempt, type EnquiryAttempt } from "@/lib/enquiry-attempt";
+import { enquirySource } from "@/lib/enquiry-source";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 
@@ -41,10 +42,13 @@ export function LeadForm({ settings, demo = false, bookkeeping = false }: { sett
     return () => cancelAnimationFrame(frame);
   }, [state]);
 
-  function prepareEmail(details: Lead) {
+  function writeDraft(details: Lead) {
     const intent = bookkeeping ? "Restaurant bookkeeping quote enquiry" : demo ? "Free restaurant finance consultation request" : "Restaurant finance enquiry";
     const body = [intent, "", `Name: ${details.name}`, `Restaurant: ${details.business}`, `Email: ${details.email}`, details.phone && `Phone: ${details.phone}`, details.locations && `Locations: ${details.locations}`, "", demo && "I’d like a free service consultation and a scope tailored to my restaurant.", details.concern || (bookkeeping ? "I’d like to discuss restaurant bookkeeping." : "I’d like to discuss finance support for my restaurant.")].filter(Boolean).join("\n");
     setEmailDraft(`mailto:${settings.email}?subject=${encodeURIComponent(`${intent} — ${details.business}`)}&body=${encodeURIComponent(body)}`);
+  }
+  function prepareEmail(details: Lead) {
+    writeDraft(details);
     setState("email-ready");
   }
 
@@ -53,7 +57,7 @@ export function LeadForm({ settings, demo = false, bookkeeping = false }: { sett
     if (sending.current) return;
     const values = Object.fromEntries(new FormData(event.currentTarget));
     const concern = String(values.concern || "");
-    const parsed = leadSchema.safeParse({ ...values, consent, concern: bookkeeping ? `Bookkeeping enquiry${concern.trim() ? ": " + concern.slice(0, 1950) : ""}` : concern });
+    const parsed = leadSchema.safeParse({ ...values, ...enquirySource(), consent, concern: bookkeeping ? `Bookkeeping enquiry${concern.trim() ? ": " + concern.slice(0, 1950) : ""}` : concern });
     if (!parsed.success) {
       const nextErrors: Record<string, string> = {};
       parsed.error.issues.forEach(
@@ -94,6 +98,7 @@ export function LeadForm({ settings, demo = false, bookkeeping = false }: { sett
       form.current?.reset();
       setState("success");
     } catch (error) {
+      writeDraft(parsed.data);
       setState("error");
       setMessage(
         error instanceof Error
@@ -254,7 +259,7 @@ export function LeadForm({ settings, demo = false, bookkeeping = false }: { sett
           <p>{message}</p>
           <p>
             Your entries are still here. You can retry using the button above or{" "}
-            <a href={"mailto:" + settings.email}>email {settings.email}</a>.
+            <a href={emailDraft}>send them by email to {settings.email}</a>.
           </p>
         </div>
       )}

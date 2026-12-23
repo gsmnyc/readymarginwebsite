@@ -2565,12 +2565,12 @@
       "sections": [
         {
           "title": "Enquiry information",
-          "body": "The enquiry form asks for contact details and optional restaurant context so we can respond. Use it for an introduction; do not include passwords, bank details or employee payroll records.",
+          "body": "The enquiry form asks for contact details and optional restaurant context so we can respond. We also receive the page you sent it from, the first page you opened on this visit and the name of the website that linked you here, if there was one. Use the form for an introduction; do not include passwords, bank details or employee payroll records.",
           "items": []
         },
         {
           "title": "Sending an enquiry",
-          "body": "Where online delivery is enabled, the form sends the enquiry through the configured delivery service. An email option is available if delivery fails. On the static review website, the form prepares an email draft for you to send.",
+          "body": "Where online delivery is enabled, the form sends the enquiry to Ready Margin’s own private system, where our team reads and answers it. An email option is available if delivery fails. On the static review website, the form prepares an email draft for you to send.",
           "items": []
         },
         {

@@ -19,6 +19,10 @@ export const leadSchema = z.object({
     }),
   }),
   website: z.string().max(0).default(""),
+  // Where the enquiry came from. A wrong value here never stops an enquiry.
+  page: z.string().max(200).catch(""),
+  landingPage: z.string().max(200).catch(""),
+  referrer: z.string().max(200).catch(""),
 });
 export type Lead = z.infer<typeof leadSchema>;
 export const diagnosticSchema = z.object({
