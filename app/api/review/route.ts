@@ -1,4 +1,5 @@
 import { leadSchema } from "@/lib/forms";
+import type { Lead } from "@/lib/forms";
 import { hasDurableCrmReceipt } from "@/lib/crm-receipt";
 import { readEnquiryBody, EnquiryBodyTooLarge, EnquiryBodyTimeout } from "@/lib/enquiry-body";
 export async function POST(request: Request) {
@@ -80,40 +81,13 @@ export async function POST(request: Request) {
     const submissionId = Array.from(new Uint8Array(digest), (byte) =>
       byte.toString(16).padStart(2, "0"),
     ).join("");
-    const deliveryDeadline = AbortSignal.timeout(10000);
-    const response = await fetch(target, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        ...(!legacy ? { Authorization: `Bearer ${token}` } : {}),
-      },
-      body: JSON.stringify({
-        ...parsed.data,
-        source: "ready-margin-website",
-        receivedAt,
-        submissionId,
-        // Apps Script exposes the JSON body to doPost, but not request headers.
-        ...(appsScript && !legacy ? { receiverToken: token } : {}),
-        ...(legacy ? {
-          company: parsed.data.business,
-          phone: parsed.data.phone || "Not provided",
-          locations: parsed.data.locations || "Not provided",
-          revenue: "Not collected by this form",
-          setup: parsed.data.systems || "Not provided",
-          trigger: [parsed.data.concern, parsed.data.timing].filter(Boolean).join("\n") || "Restaurant finance enquiry",
-          needs: [],
-          marketingOptIn: false,
-          meetingRequested: false,
-        } : {}),
-      }),
-      signal: deliveryDeadline,
-      // A CRM redirect could disclose the enquiry or reach a different receiver.
-      // Apps Script retains its documented redirect behaviour.
-      redirect: crm ? "error" : "follow",
-      cache: "no-store",
-    });
-    if (!response.ok || (crm && ![200, 201].includes(response.status))) {
-      void response.body?.cancel().catch(() => {});
+    const enquiry: Enquiry = { data: parsed.data, receivedAt, submissionId };
+    // While Ready Margin's app is the receiver, an earlier Google receiver can stay
+    // on as a backup, so an enquiry still arrives if the app can't take it.
+    const backup = crm ? process.env.GOOGLE_APPS_SCRIPT_URL : undefined;
+    let delivered = await deliver(target, legacy ? "legacy" : appsScript ? "apps-script" : crm ? "crm" : "webhook", enquiry, backup ? 8000 : 10000);
+    if (!delivered && backup?.startsWith("https://")) delivered = await deliver(new URL(backup), "legacy", enquiry, 6000);
+    if (!delivered)
       return Response.json(
         {
           message:
@@ -121,20 +95,6 @@ export async function POST(request: Request) {
         },
         { status: 502 },
       );
-    }
-    if (appsScript || crm) {
-      const receipt = JSON.parse(await readEnquiryBody(response, 4096, 10000, deliveryDeadline)) as {
-        ok?: boolean;
-      } | null;
-      if (crm ? !hasDurableCrmReceipt(receipt, submissionId, response.status) : receipt?.ok !== true)
-        return Response.json(
-          {
-            message:
-              "Delivery could not be confirmed. Please retry or email contact@readymargin.com.",
-          },
-          { status: 502 },
-        );
-    } else void response.body?.cancel().catch(() => {});
     return Response.json({ ok: true });
   } catch {
     return Response.json(
@@ -144,5 +104,66 @@ export async function POST(request: Request) {
       },
       { status: 502 },
     );
+  }
+}
+
+type Receiver = "legacy" | "apps-script" | "crm" | "webhook";
+type Enquiry = { data: Lead; receivedAt: string; submissionId: string };
+
+/** Sends one enquiry and says whether the receiver confirmed it. A failure is logged without the visitor's details. */
+async function deliver(target: URL, receiver: Receiver, { data, receivedAt, submissionId }: Enquiry, timeout: number): Promise<boolean> {
+  const token = process.env.LEAD_WEBHOOK_TOKEN;
+  const failed = (reason: string) => {
+    console.error("enquiry delivery failed", { receiver, reason });
+    return false;
+  };
+  const { page, landingPage, referrer, ...details } = data;
+  try {
+    const deadline = AbortSignal.timeout(timeout);
+    const response = await fetch(target, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        ...(receiver !== "legacy" ? { Authorization: `Bearer ${token}` } : {}),
+      },
+      body: JSON.stringify({
+        ...details,
+        source: "ready-margin-website",
+        receivedAt,
+        submissionId,
+        ...(receiver === "crm" ? { page, landingPage, referrer } : {}),
+        // Apps Script exposes the JSON body to doPost, but not request headers.
+        ...(receiver === "apps-script" ? { receiverToken: token } : {}),
+        ...(receiver === "legacy" ? {
+          company: data.business,
+          phone: data.phone || "Not provided",
+          locations: data.locations || "Not provided",
+          revenue: "Not collected by this form",
+          setup: data.systems || "Not provided",
+          trigger: [data.concern, data.timing].filter(Boolean).join("\n") || "Restaurant finance enquiry",
+          needs: [],
+          marketingOptIn: false,
+          meetingRequested: false,
+        } : {}),
+      }),
+      signal: deadline,
+      // A CRM redirect could disclose the enquiry or reach a different receiver.
+      // Apps Script retains its documented redirect behaviour.
+      redirect: receiver === "crm" ? "error" : "follow",
+      cache: "no-store",
+    });
+    if (!response.ok || (receiver === "crm" && ![200, 201].includes(response.status))) {
+      void response.body?.cancel().catch(() => {});
+      return failed(`status ${response.status}`);
+    }
+    if (receiver === "webhook") {
+      void response.body?.cancel().catch(() => {});
+      return true;
+    }
+    const receipt = JSON.parse(await readEnquiryBody(response, 4096, timeout, deadline)) as { ok?: boolean } | null;
+    const confirmed = receiver === "crm" ? hasDurableCrmReceipt(receipt, submissionId, response.status) : receipt?.ok === true;
+    return confirmed || failed("no valid receipt");
+  } catch {
+    return failed("no answer");
   }
 }

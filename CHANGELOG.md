@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-23 — Enquiries into Ready Margin's own app
+
+- In `crm` mode an enquiry carries the page it was sent from, the first page opened and the linking website's name. Nothing is stored in the browser and no query strings are sent. The privacy notice says so.
+- When the app cannot take an enquiry, `GOOGLE_APPS_SCRIPT_URL` (if set) receives it instead.
+- Failed deliveries are written to the server log without the visitor's details, and the visitor gets an email with their entries filled in.
+
 ## 2026-10-01 — Directory cards and dashboard service coverage
 
 - Follow-up: reduced directory section spacing, added explanatory headings, aligned service-card text and separated the bottom links. Service-selection guidance uses two columns on desktop and one on phones.
