@@ -27,7 +27,7 @@ export default async function Home() {
             <h1>Your restaurant’s finance work.<br /><span>Handled by Ready Margin.</span></h1>
           </div>
           <div className="home-opening-support">
-            <p className="home-intro">A hands-on team for NYC restaurants with one to five locations: bookkeeping, accounting, payroll inputs, supplier bills, tips, cost control, cash reporting and financial guidance. We agree responsibilities, reporting and approvals before work begins.</p>
+            <p className="home-intro">A hands-on team for NYC restaurants with one to five locations. We handle the books, payroll preparation, bills, tips and cash reporting.</p>
             <div className="home-actions"><Link className="button" href="/book-a-review" data-cta>Request a free service consultation</Link><a className="home-quiet-link" href="#workspace-preview">Explore the demo <span aria-hidden="true">↓</span></a></div>
           </div>
         </div>

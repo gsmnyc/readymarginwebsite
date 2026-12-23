@@ -38,6 +38,7 @@ const companyRoutes = [
 export function SiteHeader({ settings }: { settings: Settings }) {
   const path = usePathname();
   const [scrolled, setScrolled] = useState(false);
+  const [pastOpening, setPastOpening] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [footerVisible, setFooterVisible] = useState(false);
   const menu = useRef<HTMLDialogElement>(null);
@@ -58,6 +59,7 @@ export function SiteHeader({ settings }: { settings: Settings }) {
       frame = window.requestAnimationFrame(() => {
         frame = 0;
         setScrolled(window.scrollY > 40);
+        setPastOpening(window.scrollY > window.innerHeight);
       });
     };
     run();
@@ -193,7 +195,7 @@ export function SiteHeader({ settings }: { settings: Settings }) {
       </details>
 
       {path !== "/book-a-review" && path !== "/contact" && (
-        <Link className="mobile-cta" href="/book-a-review" data-cta data-footer-visible={footerVisible}>
+        <Link className="mobile-cta" href="/book-a-review" data-cta data-footer-visible={footerVisible} data-past-opening={pastOpening}>
           {settings.cta}<span aria-hidden="true">↗</span>
         </Link>
       )}

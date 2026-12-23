@@ -183,8 +183,14 @@ main:focus { outline:none; }
   .footer .footer-bottom a,.footer .footer-bottom button { justify-content:flex-start; min-height:44px; line-height:1.6; }
 }
 
-/* The homepage already has booking links in the opening and closing sections. */
-body:has(.homepage) .mobile-cta { display:none; }
+/* The homepage opens and closes with a booking link. On phones they are many screens apart, so the fixed one covers the middle. */
+body:has(.homepage) .mobile-cta:is([data-past-opening=false],[data-footer-visible=true]) { display:none; }
+@media(max-width:600px) {
+  /* Keep the cookie choice below the opening's booking link. */
+  body:has(.homepage) .cookie-panel { bottom:12px; padding:12px 14px; }
+  body:has(.homepage) .cookie-panel>div { margin-top:8px; }
+  body:has(.cookie-panel) .mobile-cta { display:none; }
+}
 .header-inner>*,.header-actions { min-width:0; }
 @media (min-width:768px) and (max-width:1199px) and (hover:none) and (pointer:coarse) {
   .header-cta { display:none; }
