@@ -16,10 +16,12 @@ for (const key of ["title", "heading", "description"])
     pages.length,
     `Unique ${key}`,
   );
-const text = JSON.stringify({ pages, settings, tiers });
+// Prices are published on /pricing only (Abby, 2026-12-23), so they can't drift across pages.
+const text = JSON.stringify({ pages: pages.filter((p) => p.path !== "/pricing"), settings, tiers });
+assert(!/lorem ipsum/i.test(JSON.stringify({ pages, settings, tiers })), "No filler");
 assert(
-  !/[$€£₹]\s*\d|\d\s*(?:USD|dollars)|lorem ipsum/i.test(text),
-  "No public prices or filler",
+  !/[$€£₹]\s*\d|\d\s*(?:USD|dollars)/i.test(text),
+  "No prices outside the pricing page",
 );
 assert.equal(settings.email, "contact@readymargin.com");
 assert.equal(new Set(pages.map((p) => p.seoTitle || p.title)).size, pages.length);

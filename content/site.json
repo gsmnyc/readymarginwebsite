@@ -1227,36 +1227,40 @@
     {
       "path": "/pricing",
       "title": "Restaurant finance pricing",
-      "heading": "Pricing for your restaurant finance service.",
-      "description": "Ready Margin prices restaurant finance support around your locations, workload and chosen services. Start with a free consultation and receive a written scope and fees.",
+      "heading": "Prices for every plan and service.",
+      "description": "Ready Margin plans start at $199 per location a month. Self-serve $199, Assisted $499 with expert review, Managed $1,500 with an expert running your week. Every other service has a published price.",
       "kind": "pricing",
       "sections": [
         {
-          "title": "Compare the full engagement",
-          "body": "The proposal names recurring tasks, reporting and review dates, restaurant responsibilities and fees. Cleanup, specialist advice and third-party costs are listed separately.",
+          "title": "One workspace, three ways to run it",
+          "body": "Every plan includes the whole workspace. Plans differ by who does the weekly work: your team, your team with an expert's check, or our experts with your approval.",
           "items": []
         }
       ],
       "published": true,
       "indexable": true,
-      "updated": "2026-10-01",
+      "updated": "2026-12-23",
       "related": [],
       "status": "",
       "category": "",
       "icon": "",
-      "takeaway": "Ready Margin prices restaurant finance support around your locations, workload and chosen services. Start with a free consultation and receive a written scope and fees.",
+      "takeaway": "Ready Margin plans start at $199 per location a month. Self-serve $199, Assisted $499 with expert review, Managed $1,500 with an expert running your week. Every other service has a published price.",
       "author": "",
-      "keyword": "Ready Margin pricing enquiry",
+      "keyword": "Ready Margin pricing",
       "seoTitle": "Restaurant Finance Service Pricing",
       "resources": [],
       "faqs": [
         {
-          "question": "Is there a published monthly package price?",
-          "answer": "No. Ready Margin quotes for the work required by your locations, records and chosen services after a free consultation."
+          "question": "Is there a published monthly price?",
+          "answer": "Yes. Self-serve is $199, Assisted $499 and Managed $1,500 per location a month, 10% off when you pay yearly. Prices are before sales tax."
         },
         {
-          "question": "Are cleanup and third-party costs included?",
-          "answer": "The proposal identifies cleanup, specialist advice and third-party costs separately from recurring work."
+          "question": "What costs extra?",
+          "answer": "Only the services in the price list: hours or use above your plan, extra companies, month-end close outside Managed, Managed setup on monthly plans, catch-up bookkeeping, CFO advice and prepared investor reports. Extra expert hours are charged only up to the number you agree to."
+        },
+        {
+          "question": "Is there a minimum term?",
+          "answer": "Self-serve and Assisted can be cancelled at any time and run to the end of the days you paid for. Managed runs for 3 months at least."
         }
       ]
     },
