@@ -2,7 +2,7 @@
 
 import { Tabs } from "radix-ui";
 import Link from "@/components/site/link";
-import { productWorkflows, dashboardUrl } from "@/content/product";
+import { productWorkflows, signUpUrl } from "@/content/product";
 import { ProductShot } from "./product-shot";
 import styles from "./product.module.css";
 
@@ -16,7 +16,7 @@ export function ProductTour() {
         <ProductShot shot={view.shot} />
       </Tabs.Content>)}
     </Tabs.Root>
-    <div className={styles.tourTail}><span>Demo workspace</span><a href={dashboardUrl} target="_blank" rel="noopener noreferrer">Open the workspace <span aria-hidden="true">↗</span></a></div>
+    <div className={styles.tourTail}><span>First 14 days free. No card needed.</span><a href={signUpUrl}>Create account</a></div>
     <div className={styles.workingPrinciples}><article><span>01 / PREPARE</span><h3>Collect and check.</h3><p>Obtain the period’s documents and investigate missing or unmatched entries.</p></article><article><span>02 / REVIEW</span><h3>Explain the result.</h3><p>Show the relevant financial change and the records supporting it.</p></article><article><span>03 / FOLLOW UP</span><h3>Confirm the next action.</h3><p>Name the person, required approval and date for the outstanding work.</p></article></div>
   </section>;
 }
