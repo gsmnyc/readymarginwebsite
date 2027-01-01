@@ -12,6 +12,7 @@ import {
   CTA,
   CapabilityGrid,
   SectionCopy,
+  PolicyLinks,
   Related,
   OperatorImage,
   JsonLd,
@@ -75,6 +76,10 @@ export default async function ContentPage({ params }: Props) {
           </div>
           <div className="page-intro">
             <p>{p.description}</p>
+            {p.kind === "legal" && <p className="caption">Last updated {new Date(p.updated + "T12:00:00Z").toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" })}</p>}
+            {p.awaitingApproval && (
+              <p className="policy-draft"><strong>Draft.</strong> Not published and not in force. A lawyer still has to approve this page.</p>
+            )}
             {!["form", "legal", "thanks", "search"].includes(p.kind) && (
               <Link className="text-link" href={bookkeepingPage ? "/bookkeeping-consultation" : "/book-a-review"} data-cta>
                 {bookkeepingPage ? "Request a bookkeeping quote" : c.settings.cta}
@@ -97,6 +102,7 @@ export default async function ContentPage({ params }: Props) {
         </div>
       </section>
       <div className="container page-body">
+        {p.path === "/legal" && <PolicyLinks pages={c.pages} />}
         <ServiceProduct page={p} />
         {bookkeepingPage && <section className="fit-note" aria-labelledby="bookkeeping-quote-title">
           <p className="eyebrow">Restaurant bookkeeping · New York</p>
@@ -212,6 +218,7 @@ export default async function ContentPage({ params }: Props) {
             </div>
           </section>
         )}
+        {p.kind === "legal" && p.path !== "/legal" && <PolicyLinks pages={c.pages} current={p.path} />}
         {p.kind === "download" && (
           <a
             className="button"

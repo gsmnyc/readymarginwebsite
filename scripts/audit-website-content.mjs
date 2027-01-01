@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-const files = ["site.json","search-pages.json","service-pages.json","solution-pages.json","answer-pages.json","nyc-intent-pages.json"];
+const files = ["site.json","search-pages.json","service-pages.json","solution-pages.json","answer-pages.json","nyc-intent-pages.json","legal-pages.json"];
 const pages = files.flatMap(file => JSON.parse(readFileSync(new URL("../content/" + file, import.meta.url), "utf8")).pages);
 const routes = new Set(), titles = new Set();
 for (const p of pages) {

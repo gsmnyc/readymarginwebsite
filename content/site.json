@@ -1528,50 +1528,6 @@
       "resources": []
     },
     {
-      "path": "/security",
-      "title": "Ready Margin data handling",
-      "heading": "Data and access arrangements for your engagement.",
-      "description": "Before sharing restaurant records, confirm system permissions, transfer methods, providers and retention arrangements with Ready Margin.",
-      "kind": "security",
-      "sections": [
-        {
-          "title": "Agree permissions before granting access",
-          "body": "Identify the systems, authorized people and access level needed for each task. The arrangement should also specify how permissions are changed or removed when the work ends.",
-          "items": []
-        },
-        {
-          "title": "Confirm record sharing and retention",
-          "body": "Ask how documents will be transferred, where they will be held and how retention or deletion will be handled for your engagement. These details need confirmation before sensitive records are shared.",
-          "items": []
-        },
-        {
-          "title": "Name provider and incident contacts",
-          "body": "Request the providers involved in your service and the contact route for an access or data concern. This page describes matters to confirm; it is not an independent security certification.",
-          "items": []
-        },
-        {
-          "title": "Use the enquiry form for an introduction",
-          "body": "Send contact details and broad restaurant context only. Employee payroll, bank and tax documents should use the subsequently agreed transfer process.",
-          "items": []
-        }
-      ],
-      "published": true,
-      "indexable": true,
-      "updated": "2026-10-01",
-      "related": [
-        "/legal/privacy",
-        "/contact"
-      ],
-      "status": "",
-      "category": "",
-      "icon": "",
-      "takeaway": "Before sharing restaurant records, confirm system permissions, transfer methods, providers and retention arrangements with Ready Margin.",
-      "author": "",
-      "keyword": "Ready Margin data handling",
-      "seoTitle": "Restaurant Finance Data & Access Arrangements",
-      "resources": []
-    },
-    {
       "path": "/contact",
       "title": "Contact Ready Margin",
       "heading": "Contact Ready Margin.",
@@ -2554,47 +2510,6 @@
       "author": "",
       "keyword": "Search Ready Margin",
       "seoTitle": "Search the Website",
-      "resources": []
-    },
-    {
-      "path": "/legal/privacy",
-      "title": "Website privacy notice",
-      "heading": "Website privacy notice.",
-      "description": "Read how Ready Margin uses enquiry details and stores website preferences. Optional analytics require your choice and can be changed from the footer.",
-      "kind": "legal",
-      "sections": [
-        {
-          "title": "Enquiry information",
-          "body": "The enquiry form asks for contact details and optional restaurant context so we can respond. Use it for an introduction; do not include passwords, bank details or employee payroll records.",
-          "items": []
-        },
-        {
-          "title": "Sending an enquiry",
-          "body": "Where online delivery is enabled, the form sends the enquiry through the configured delivery service. An email option is available if delivery fails. On the static review website, the form prepares an email draft for you to send.",
-          "items": []
-        },
-        {
-          "title": "Optional analytics",
-          "body": "Analytics are off unless you allow them. On the Vercel-hosted website, allowing measurement enables Vercel Web Analytics and Speed Insights. Reported page URLs omit query strings and fragments; form values and checklist answers are excluded.",
-          "items": []
-        },
-        {
-          "title": "Preferences and questions",
-          "body": "You can change optional measurement through Cookie choices in the footer. For questions about an enquiry or the handling of your information, contact contact@readymargin.com.",
-          "items": []
-        }
-      ],
-      "published": true,
-      "indexable": true,
-      "updated": "2026-10-01",
-      "related": [],
-      "status": "",
-      "category": "",
-      "icon": "",
-      "takeaway": "Read how Ready Margin uses enquiry details and stores website preferences. Optional analytics require your choice and can be changed from the footer.",
-      "author": "",
-      "keyword": "Website privacy notice",
-      "seoTitle": "Website Privacy Notice",
       "resources": []
     },
     {

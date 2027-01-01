@@ -1,0 +1,574 @@
+{
+  "updated": "2027-01-01",
+  "pages": [
+    {
+      "path": "/legal",
+      "title": "Policies and security",
+      "heading": "Our policies, in one place.",
+      "description": "How Ready Margin Inc protects your restaurant’s information, what we collect, how long we keep it and the rules for using our website and app.",
+      "kind": "legal",
+      "awaitingApproval": false,
+      "updated": "2027-01-01",
+      "sections": [
+        {
+          "title": "Who these policies cover",
+          "body": "Ready Margin Inc runs this website and the Ready Margin app. These policies cover restaurant owners, their teams and anyone who contacts us through the website.",
+          "items": []
+        },
+        {
+          "title": "Questions",
+          "body": "Write to contact@readymargin.com. Please don’t send Social Security numbers, passwords or bank details by email.",
+          "items": []
+        }
+      ],
+      "resources": []
+    },
+    {
+      "path": "/legal/privacy",
+      "title": "Privacy policy",
+      "heading": "Privacy policy.",
+      "description": "What Ready Margin collects on this website and in the app, why we use it, who can see it and how to see, correct, download or delete your information.",
+      "kind": "legal",
+      "awaitingApproval": false,
+      "updated": "2027-01-01",
+      "sections": [
+        {
+          "title": "Who we are",
+          "body": "Ready Margin Inc runs this website and the Ready Margin app for restaurants in the United States. For information about a restaurant’s team, vendors and guests, the restaurant decides what is entered and we process it to provide the app to them.",
+          "items": []
+        },
+        {
+          "title": "What we collect on this website",
+          "body": "The enquiry form asks for your contact details and, if you wish, something about your restaurant, so that we can answer you. Please leave out passwords, bank details and payroll records. Measurement of website visits is off unless you allow it under Cookie choices.",
+          "items": []
+        },
+        {
+          "title": "What we collect in the app",
+          "body": "The app holds what a restaurant and its team enter, and what the services they connect send us.",
+          "items": [
+            "Accounts: names, email addresses, sign-in history and, if given, phone numbers.",
+            "Team: job titles, schedules, hours, pay rates, tips, time off and, where the restaurant turns it on, photos taken at clock-in.",
+            "Business: sales, bills, vendors, documents, legal company names, Employer Identification Numbers and papers that show the company is real.",
+            "Connected services: records from a point of sale, payroll company, accounting software, advertising account or bank the restaurant chooses to connect.",
+            "Guests: names, phone numbers, orders and bookings, if the restaurant uses those features."
+          ]
+        },
+        {
+          "title": "Bank connections",
+          "body": "We use Plaid Inc. to connect a bank. You sign in on Plaid’s page, so we never receive your bank password, and we don’t store your full account number. With your consent we receive account names, the last digits of account numbers, balances and transactions. We use them only to show your restaurant its cash and transactions and to prepare its reports. Plaid handles your information under its own End User Privacy Policy.",
+          "items": []
+        },
+        {
+          "title": "How we use information",
+          "body": "We use it to provide the app and our services, to answer you, to keep accounts safe, to send the alerts people choose and to meet legal duties. We don’t sell it, and we don’t use restaurant records for advertising.",
+          "items": []
+        },
+        {
+          "title": "Who can see it",
+          "body": "Access depends on the person’s role.",
+          "items": [
+            "People the restaurant gives access to, within the roles the owner chooses.",
+            "A Ready Margin expert, only when the owner grants access. The owner picks an end date or no end date and can stop it at any time.",
+            "Companies that run parts of the service for us, such as hosting, sign-in, email and bank connections. They receive only what their part needs.",
+            "Authorities, when the law requires it."
+          ]
+        },
+        {
+          "title": "Artificial intelligence",
+          "body": "AI features stay off until the owner turns them on, after reading what would be sent and to which company. Our own code checks each request and refuses anything that looks like a Social Security number.",
+          "items": []
+        },
+        {
+          "title": "Emails, texts and phone alerts",
+          "body": "People choose the alerts they receive and can stop them in the app or from any email. We text a number only after its owner has agreed and confirmed it, and they can reply STOP. Phone numbers and agreement to receive texts are not shared with others for their marketing.",
+          "items": []
+        },
+        {
+          "title": "How long we keep it",
+          "body": "The data handling page lists how long each kind of information is kept. In short, records stay while the restaurant has an account and are deleted when the owner asks, except what the law requires us to keep.",
+          "items": []
+        },
+        {
+          "title": "Your choices",
+          "body": "You can ask to see, correct, download or delete your information. We answer within 30 days. If you work at a restaurant that uses Ready Margin, ask the restaurant first, because it controls your work records. We may need to confirm who you are. Write to contact@readymargin.com.",
+          "items": []
+        },
+        {
+          "title": "Children",
+          "body": "The website and the app are for businesses and their workers. They are not directed to children under 13.",
+          "items": []
+        },
+        {
+          "title": "Changes",
+          "body": "We put the date of the latest change at the top of this page. If a change affects how we use information already in the app, we tell account owners before it applies.",
+          "items": []
+        }
+      ],
+      "resources": [
+        {
+          "label": "Plaid End User Privacy Policy",
+          "url": "https://plaid.com/legal/#end-user-privacy-policy"
+        }
+      ]
+    },
+    {
+      "path": "/legal/data-handling",
+      "title": "How we handle data",
+      "heading": "How we handle your data.",
+      "description": "Where your restaurant’s records are kept, who can open them, how long each kind is kept and how to download or delete everything in your account.",
+      "kind": "legal",
+      "awaitingApproval": false,
+      "updated": "2027-01-01",
+      "sections": [
+        {
+          "title": "Your records belong to you",
+          "body": "Your restaurant’s records are yours. The owner can download them at any time from Plan and settings, as a file with a spreadsheet for each kind of record.",
+          "items": []
+        },
+        {
+          "title": "Where records are kept",
+          "body": "Records are kept in a hosted database, encrypted where they are stored and while they travel. Each restaurant’s records are separated by rules in the database itself, as well as by checks in the app.",
+          "items": []
+        },
+        {
+          "title": "Who can open them",
+          "body": "Nobody at Ready Margin can open your records in the app until you grant access. Our administrators see your account name, contacts, plan, legal company details and the business papers you send. The few people who maintain our systems can technically reach the database, and may do so only to run or repair the service.",
+          "items": []
+        },
+        {
+          "title": "How long we keep each kind",
+          "body": "Unless listed here, a record stays for as long as you have an account.",
+          "items": [
+            "Bank balances and transactions: one year after the bank is disconnected, or sooner if you ask.",
+            "Sign-in keys to connected services: erased when you disconnect.",
+            "Clock-in photos: 30 days, unless your restaurant chooses between 7 and 90 days.",
+            "Copies of emails, texts and phone alerts: 90 days.",
+            "Activity log: as long as you have an account. Nobody can edit it.",
+            "Backups: deleted information can remain in encrypted backups for up to 30 days."
+          ]
+        },
+        {
+          "title": "Deleting your account",
+          "body": "The owner can request deletion from Plan and settings. We confirm the request with the owner first and finish within 30 days. Deletion removes the restaurant and every record in it from the app, so download what you need first. We keep a coded form of your Employer Identification Number, which shows only that a free trial was used, and anything the law requires us to keep.",
+          "items": []
+        },
+        {
+          "title": "Records you must keep yourself",
+          "body": "Employers often have to keep wage, hour, tip and tax records for several years. Download yours before you delete an account or leave.",
+          "items": []
+        },
+        {
+          "title": "Companies that help us",
+          "body": "We use outside companies for hosting, the database, sign-in, email, bank connections and, when turned on, texts, reading invoices and AI features. Each receives only what its part needs. Write to contact@readymargin.com for the current list by name.",
+          "items": []
+        }
+      ],
+      "resources": []
+    },
+    {
+      "path": "/security",
+      "title": "Security policy",
+      "heading": "How we keep your restaurant’s information safe.",
+      "description": "The protections in the Ready Margin app: separate records, encryption, limited access, two-step sign-in for bank links and what happens if something goes wrong.",
+      "kind": "legal",
+      "awaitingApproval": false,
+      "updated": "2027-01-01",
+      "sections": [
+        {
+          "title": "Separate records for every restaurant",
+          "body": "The database keeps each restaurant’s records apart, and the app checks a person’s access before it opens anything. Owners choose which roles their team has.",
+          "items": []
+        },
+        {
+          "title": "Encryption",
+          "body": "Information is encrypted while it travels and where it is stored. Keys to connected services, Employer Identification Numbers and business papers are encrypted a second time by the app before they are saved.",
+          "items": []
+        },
+        {
+          "title": "Sign-in",
+          "body": "A specialist sign-in service handles passwords, so the app never stores them. Linking or reconnecting a bank always requires two-step sign-in.",
+          "items": []
+        },
+        {
+          "title": "Our own team’s access",
+          "body": "An expert sees your records only after you grant access, and you can end it at any time. What an expert changes is recorded in your activity log under their name.",
+          "items": []
+        },
+        {
+          "title": "Activity log",
+          "body": "The app records who changed a restaurant’s records and when. Entries can’t be edited.",
+          "items": []
+        },
+        {
+          "title": "What we don’t store",
+          "body": "The app is built not to hold these.",
+          "items": [
+            "Bank passwords.",
+            "Full bank account or routing numbers.",
+            "Social Security numbers. Our guide explains what would have to be in place before that changes.",
+            "Face or fingerprint patterns. Clock-in photos are ordinary pictures and are never matched by a computer."
+          ]
+        },
+        {
+          "title": "How we change the app",
+          "body": "Changes are tested automatically with made-up information and approved before they go live.",
+          "items": []
+        },
+        {
+          "title": "If something goes wrong",
+          "body": "We stop the problem, find out whose information was affected and tell affected customers without unreasonable delay and within the time the law sets. We say what happened, what was affected and what to do next.",
+          "items": []
+        },
+        {
+          "title": "What you can do",
+          "body": "Most break-ins start with a stolen password.",
+          "items": [
+            "Give each person their own login and never share one.",
+            "Use a password you don’t use elsewhere, and turn on two-step sign-in.",
+            "Remove a person’s access on the day they leave.",
+            "Check that the address is app.readymargin.com before you sign in."
+          ]
+        },
+        {
+          "title": "Report a security problem",
+          "body": "Write to contact@readymargin.com with “Security” in the subject. Tell us what you saw and where. Please don’t open other people’s records or publish the problem before we have fixed it.",
+          "items": []
+        },
+        {
+          "title": "What we don’t claim",
+          "body": "We have no independent security certification today, and no system is free of risk. We will name a certification or outside test here only once it is complete.",
+          "items": []
+        }
+      ],
+      "resources": []
+    },
+    {
+      "path": "/legal/social-security-numbers",
+      "title": "Social Security number guide",
+      "heading": "How we protect Social Security numbers.",
+      "description": "Ready Margin does not store Social Security numbers today. This guide explains when a government form needs one and the protections required before we accept any.",
+      "kind": "legal",
+      "awaitingApproval": false,
+      "updated": "2027-01-01",
+      "sections": [
+        {
+          "title": "Where we stand today",
+          "body": "Ready Margin does not store Social Security numbers. You don’t need one to open an account, run a schedule or prepare payroll. Many fields in the app refuse a number that looks like one. The app can’t see what is inside a photo or file you upload, so please cover the number first.",
+          "items": []
+        },
+        {
+          "title": "When a form may need one",
+          "body": "If you ask us to file paperwork for a new restaurant, a few government forms ask for the number of an owner or officer. Examples are the application for an Employer Identification Number, employer registration, sales tax registration and a liquor license. You can always file that form yourself and keep the number to yourself.",
+          "items": []
+        },
+        {
+          "title": "What must be in place first",
+          "body": "We will not accept a number until all of this is working.",
+          "items": [
+            "A separate, encrypted store with a key used for nothing else.",
+            "Named people who file the forms. Nobody else can open a number.",
+            "Two-step sign-in for those people.",
+            "A record of every time a number is opened: who, when and for which form.",
+            "A written security plan with a person in charge.",
+            "A security test by an outside company."
+          ]
+        },
+        {
+          "title": "How it will work",
+          "body": "These rules apply from the first number we accept.",
+          "items": [
+            "You enter the number on one secure page in the app, only for a form you asked us to file.",
+            "It is encrypted before it is saved. After that, the app shows you only “Received” and the last four digits, and you can delete it.",
+            "The person filing opens one number at a time, only to complete that form. You can see each time yours was opened.",
+            "The app never puts it in an email, text message, report, download or AI feature.",
+            "It is deleted when the filing is done or withdrawn, and no later than 30 days after you entered it. Encrypted backups can hold a copy until they expire."
+          ]
+        },
+        {
+          "title": "How to protect yourself",
+          "body": "We never ask for a Social Security number by phone, email or text message. If someone does so in our name, don’t answer, and tell us.",
+          "items": [
+            "Enter a number only after signing in at app.readymargin.com.",
+            "Don’t send it in a help request, a chat or a file name.",
+            "If you sent one by mistake, tell us at once so that we can delete it."
+          ]
+        },
+        {
+          "title": "If a number were ever exposed",
+          "body": "We would tell the person affected and the authorities as the law requires. In New York, people must be told within 30 days after a breach is discovered. We would explain how to place a free credit freeze and watch for misuse.",
+          "items": []
+        },
+        {
+          "title": "Your questions",
+          "body": "Write to contact@readymargin.com to ask what we hold about you. Leave the number itself out of your message. We will update this guide before we accept the first number.",
+          "items": []
+        }
+      ],
+      "resources": [
+        {
+          "label": "New York law on Social Security numbers",
+          "url": "https://www.nysenate.gov/legislation/laws/GBS/399-DDD"
+        },
+        {
+          "label": "Identity theft help from the FTC",
+          "url": "https://www.identitytheft.gov/"
+        }
+      ]
+    },
+    {
+      "path": "/legal/customer-terms",
+      "title": "Terms and conditions",
+      "heading": "Terms and conditions.",
+      "description": "The agreement between your business and Ready Margin Inc for the app and our services: what you get, what we each must do, and how the agreement ends.",
+      "kind": "legal",
+      "awaitingApproval": true,
+      "updated": "2027-01-01",
+      "sections": [
+        {
+          "title": "1. Who agrees",
+          "body": "This agreement is between Ready Margin Inc and the business that opens an account. The person who accepts it confirms that they may do so for the business and for every company and location on the account.",
+          "items": []
+        },
+        {
+          "title": "2. What you get",
+          "body": "You may use the app to run your own business while your account is open. Your plan page shows your plan, price and locations. The billing policy and the refund policy are part of this agreement.",
+          "items": []
+        },
+        {
+          "title": "3. Using the app",
+          "body": "Keep logins private and tell us at once if someone else gets in. You are responsible for what the people you invite do. Don’t resell or copy the app, try to break into it, or look for another customer’s records.",
+          "items": []
+        },
+        {
+          "title": "4. What you check",
+          "body": "Our figures depend on what you, your team and your connected services provide. Check hours, tips, pay, bills and reports before you rely on them.",
+          "items": []
+        },
+        {
+          "title": "5. Payroll",
+          "body": "We prepare payroll figures. You approve them, and your payroll company pays your team and files payroll taxes. You remain the employer. We don’t hold or move your money.",
+          "items": []
+        },
+        {
+          "title": "6. Warnings and advice",
+          "body": "The app’s warnings help you follow wage, tax and permit rules. They are not legal or tax advice, and you remain responsible for your decisions and filings.",
+          "items": []
+        },
+        {
+          "title": "7. AI features",
+          "body": "AI features are optional and can be wrong. A person must check an answer before acting on it.",
+          "items": []
+        },
+        {
+          "title": "8. Connected services",
+          "body": "When you connect an outside service, you allow us to read and send the records it needs. That service’s own terms apply. We are not responsible when it is unavailable or changes. You can disconnect it at any time.",
+          "items": []
+        },
+        {
+          "title": "9. Services from our team",
+          "body": "Our experts open your records only when you grant access. For filings such as a company, permit or license, we prepare and submit the paperwork you approve. The agency decides, and we can’t promise an approval or a date.",
+          "items": []
+        },
+        {
+          "title": "10. Your information",
+          "body": "Your records are yours. We use them to provide, support and protect the service, as the privacy policy explains. We don’t sell them. Enter details about your team, vendors and guests only if you have the right to.",
+          "items": []
+        },
+        {
+          "title": "11. A security incident",
+          "body": "If we confirm that someone reached your records without permission, we tell you within 72 hours, and sooner where the law requires it.",
+          "items": []
+        },
+        {
+          "title": "12. When you leave",
+          "body": "You can cancel at any time. After your plan ends, you can download your records for 90 days. We may then delete them, and we email you 30 days before we do. Keeping wage and tax records for as long as the law requires is your duty.",
+          "items": []
+        },
+        {
+          "title": "13. If we don’t keep our side",
+          "body": "If we break this agreement and don’t correct it within 30 days after you write to us, you can leave at once. We refund the days you paid for and did not use.",
+          "items": []
+        },
+        {
+          "title": "14. When we can end it",
+          "body": "We may pause an account at once to stop a break-in or illegal use. We may end the agreement if you break it and don’t correct that within 30 days after we write to you. We may end it for another reason with 90 days’ notice and a refund of unused days.",
+          "items": []
+        },
+        {
+          "title": "15. Limits on what each side owes",
+          "body": "We work to keep the app running and correct, but we can’t promise that it never stops or has no mistakes. Neither side owes the other for lost profit or other indirect loss. The most either side owes is what you paid us in the 12 months before. This doesn’t limit unpaid fees, harm done on purpose or anything the law doesn’t let us limit.",
+          "items": []
+        },
+        {
+          "title": "16. Claims by others",
+          "body": "If someone makes a claim against one of us because of what the other did wrong, the one who did it pays for that claim.",
+          "items": []
+        },
+        {
+          "title": "17. Ownership and names",
+          "body": "The app belongs to Ready Margin and its licensors. We use your name or logo in our marketing only with your permission.",
+          "items": []
+        },
+        {
+          "title": "18. Disagreements",
+          "body": "Write to us first. We both try to settle it for 30 days before going to court. New York law applies.",
+          "items": []
+        },
+        {
+          "title": "19. Changes",
+          "body": "We tell you at least 30 days before we change this agreement. If you don’t accept a change, you can cancel before it starts and get back the days you did not use.",
+          "items": []
+        },
+        {
+          "title": "20. Other points",
+          "body": "We write to the email on your account, so keep it current. Neither side is at fault for delays from events outside its control. You may pass the account to someone who buys your business if you tell us. If one point is not valid, the rest still applies.",
+          "items": []
+        }
+      ],
+      "resources": []
+    },
+    {
+      "path": "/legal/billing",
+      "title": "Billing and charges policy",
+      "heading": "What we charge, and when.",
+      "description": "How Ready Margin bills plans and services: free trial, automatic payments, reminders, extra use, government fees, refused payments and overdue accounts.",
+      "kind": "legal",
+      "awaitingApproval": true,
+      "updated": "2027-01-01",
+      "sections": [
+        {
+          "title": "Your price",
+          "body": "Your plan page shows the price for each location before you agree. Paying by card costs the regular price. Paying from a bank account can cost less, and you see both prices, with any payment fee, before you choose. Sales tax is added where the law requires it.",
+          "items": []
+        },
+        {
+          "title": "Free trial",
+          "body": "Self-serve includes one free trial of 14 days for each business. You save a card or bank account when it starts. If you cancel before it ends, you pay nothing. Otherwise the first payment is taken on the day the trial ends. Assisted and Managed have no free trial and are paid from the first day.",
+          "items": []
+        },
+        {
+          "title": "When you pay",
+          "body": "You pay in advance for each month or year, on the day your plan started, until you cancel. A location you add is charged from the day you add it.",
+          "items": []
+        },
+        {
+          "title": "Your permission",
+          "body": "Before the first automatic payment, we show you the amount, the date and what follows, and ask for your agreement. We keep a record of it. You can change how you pay or cancel on your plan page.",
+          "items": []
+        },
+        {
+          "title": "Reminders before a payment",
+          "body": "We email you before each automatic payment.",
+          "items": [
+            "First payment after a trial: 8 days and 1 day before.",
+            "Monthly payment: 7 days before.",
+            "Yearly payment: 38 days and 10 days before."
+          ]
+        },
+        {
+          "title": "Setup, extra use and expert hours",
+          "body": "Managed includes a one-time setup charge for each location, shown before you agree and free with a yearly plan. Use above your plan’s limits is billed the following month, with the invoice at least 7 days before it is due. Extra expert hours are billed after the month they were worked, only up to the number you approved.",
+          "items": []
+        },
+        {
+          "title": "Opening services",
+          "body": "Services such as opening a company or applying for a permit or license have their own price, shown before you say yes. You pay our fee when you order, and work starts once it is paid.",
+          "items": []
+        },
+        {
+          "title": "Government fees",
+          "body": "Government fees are separate from ours. You pay the rate in force on the day of filing. We add nothing to them and give you the receipt.",
+          "items": []
+        },
+        {
+          "title": "Ways to pay",
+          "body": "We accept cards and bank payments online. We don’t accept paper checks. Card and bank numbers are entered with our payment company. We keep only the type and the last four digits.",
+          "items": []
+        },
+        {
+          "title": "If a payment is refused",
+          "body": "We email you and may try again. Cards are tried on days 1, 3, 5, 7, 10 and 14 after the due date, and bank accounts on days 3 and 7. We charge no late fee and no interest.",
+          "items": []
+        },
+        {
+          "title": "If a payment is overdue",
+          "body": "After 7 days we may pause the workspace. You can still pay, download your records, manage logins and read your team and payroll records, and the time clock keeps working. After 30 days the plan ends. Your records are not deleted on that day.",
+          "items": []
+        },
+        {
+          "title": "Price changes",
+          "body": "We email you at least 30 days before your price goes up. You can cancel before the change.",
+          "items": []
+        },
+        {
+          "title": "A charge you don’t recognize",
+          "body": "Write to contact@readymargin.com. A wrong charge is refunded in full.",
+          "items": []
+        }
+      ],
+      "resources": []
+    },
+    {
+      "path": "/legal/refunds",
+      "title": "Refund and cancellation policy",
+      "heading": "Refunds and cancellations.",
+      "description": "How to cancel a Ready Margin plan, when you get money back for plans, setup, expert work and opening services, and how quickly a refund is sent.",
+      "kind": "legal",
+      "awaitingApproval": true,
+      "updated": "2027-01-01",
+      "sections": [
+        {
+          "title": "Cancel at any time",
+          "body": "Cancel on your plan page. Your plan runs to the end of the days you paid for, and nothing more is charged. Managed has a minimum of 3 months, unless you ask for the first-payment refund below.",
+          "items": []
+        },
+        {
+          "title": "During the free trial",
+          "body": "Cancel before the trial ends and you pay nothing.",
+          "items": []
+        },
+        {
+          "title": "Your first payment",
+          "body": "Ask within 15 days of your first payment. We keep the price of the days you used and return the rest, for a monthly or a yearly plan. This applies once for each business.",
+          "items": []
+        },
+        {
+          "title": "Later payments",
+          "body": "Later monthly payments are not refunded. After a yearly renewal, ask within 30 days and we return the days you have not used.",
+          "items": []
+        },
+        {
+          "title": "Work already done",
+          "body": "Expert hours already worked, and Managed setup once it has begun, are taken off the refund at the hourly price on your plan page.",
+          "items": []
+        },
+        {
+          "title": "Opening services",
+          "body": "If we have not started a service, you get our full fee back. Once we have started, we keep the price of the work done and return the rest. Once we have filed, our fee is not refunded. If we made a mistake in the filing, we correct it and file again at no charge from us.",
+          "items": []
+        },
+        {
+          "title": "Government fees",
+          "body": "If we have not paid the agency yet, you get the fee back in full. After that, only the agency can refund it, and many fees are not refundable even when an application is refused.",
+          "items": []
+        },
+        {
+          "title": "Wrong charges",
+          "body": "A wrong charge, or a charge after you cancelled, always comes back in full.",
+          "items": []
+        },
+        {
+          "title": "How to ask and when you get it",
+          "body": "Ask through Help in the app or write to contact@readymargin.com. We send a refund within 5 business days, to the card or bank account you paid with. Your bank may need a few more days to show it.",
+          "items": []
+        },
+        {
+          "title": "Your legal rights",
+          "body": "Where the law gives you more, the law applies.",
+          "items": []
+        }
+      ],
+      "resources": []
+    }
+  ]
+}
