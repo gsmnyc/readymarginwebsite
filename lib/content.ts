@@ -5,6 +5,7 @@ import searchFallback from "@/content/search-pages.json";
 import serviceFallback from "@/content/service-pages.json";
 import solutionFallback from "@/content/solution-pages.json";
 import answerFallback from "@/content/answer-pages.json";
+import legalFallback from "@/content/legal-pages.json";
 import nycIntentFallback from "@/content/nyc-intent-pages.json";
 
 const sectionSchema = z.object({
@@ -50,6 +51,7 @@ export const pageSchema = z.object({
   disclosure: z.string().default(""),
   resources: z.array(resourceSchema).default([]),
   serviceType: z.string().default(""),
+  awaitingApproval: z.boolean().default(false),
   faqs: z.array(faqSchema).default([]),
 });
 
@@ -115,6 +117,11 @@ const solutionPages = solutionFallback.pages.map((page) => normalizePage(page as
 const answerPages = answerFallback.pages.map((page) => normalizePage(page as PageSource, answerFallback.updated, "Restaurant finance answers"));
 const nycIntentPages = nycIntentFallback.pages.map((page) => normalizePage(page as PageSource, nycIntentFallback.updated, "New York restaurant finance services"));
 
+// A policy waiting for approval shows on previews, marked as a draft, and never on the live website.
+const legalPages = legalFallback.pages
+  .filter((page) => !page.awaitingApproval || !isProduction())
+  .map((page) => pageSchema.parse({ ...page, published: true, indexable: !page.awaitingApproval }));
+
 const local: Content = {
   ...fallback,
   pages: [
@@ -124,6 +131,7 @@ const local: Content = {
     ...solutionPages,
     ...answerPages,
     ...nycIntentPages,
+    ...legalPages,
   ].filter((page) => page.published),
 };
 
@@ -167,4 +175,6 @@ export const siteOrigin = () => {
     return "https://www.readymargin.com";
   }
 };
-export const isProduction = () => process.env.VERCEL_ENV ? process.env.VERCEL_ENV === "production" : process.env.SITE_ENV === "production";
+export function isProduction() {
+  return process.env.VERCEL_ENV ? process.env.VERCEL_ENV === "production" : process.env.SITE_ENV === "production";
+}

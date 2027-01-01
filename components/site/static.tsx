@@ -49,7 +49,7 @@ export function Footer({ content }: { content: Content }) {
       <div className="footer-brand-ending">
         <HomeLink className="footer-large-logo" aria-label="Ready Margin home"><Image src="/brand/logo_horizontal_primary_transparent.svg" alt="Ready Margin" width={508} height={120} sizes="(max-width: 767px) 90vw, 1400px" /></HomeLink>
       </div>
-      <div className="footer-bottom"><span>© {new Date().getFullYear()} Ready Margin Inc</span><div><Link href="/legal/privacy">Privacy</Link><Link href="/legal/terms">Terms</Link><Link href="/legal/accessibility">Accessibility</Link><CookieButton /></div></div>
+      <div className="footer-bottom"><span>© {new Date().getFullYear()} Ready Margin Inc</span><div><Link href="/legal/privacy">Privacy</Link><Link href="/legal/terms">Terms</Link><Link href="/legal">All policies</Link><Link href="/legal/accessibility">Accessibility</Link><CookieButton /></div></div>
     </div>
   </footer>;
 }
@@ -142,6 +142,17 @@ export function SectionCopy({ page }: { page: Page }) {
         </section>
       ))}
     </div>
+  );
+}
+
+/** Every policy that is shown here: on the index, and under each policy. */
+export function PolicyLinks({ pages, current }: { pages: Page[]; current?: string }) {
+  const others = pages.filter((page) => page.kind === "legal" && page.path !== "/legal" && page.path !== current);
+  return (
+    <nav className="policy-links" aria-labelledby="policy-links-title">
+      <h2 id="policy-links-title">{current ? "Other policies" : "Read a policy"}</h2>
+      <ul>{others.map((page) => <li key={page.path}><Link href={page.path}>{page.title}</Link>{page.awaitingApproval && <span> (draft)</span>}</li>)}</ul>
+    </nav>
   );
 }
 
