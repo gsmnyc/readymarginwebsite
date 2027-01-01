@@ -277,11 +277,11 @@
           "title": "How it will work",
           "body": "These rules apply from the first number we accept.",
           "items": [
-            "You enter the number on one secure page in the app, only for a form you asked us to file.",
-            "It is encrypted before it is saved. After that, the app shows you only “Received” and the last four digits, and you can delete it.",
-            "The person filing opens one number at a time, only to complete that form. You can see each time yours was opened.",
+            "Only the account owner can enter a number, on one secure page in the app, for a form they asked us to file.",
+            "It is encrypted before it is saved. After that, the app shows the owner only “Received” and the last four digits. The owner can delete it at any time.",
+            "The person filing opens one number at a time, only to complete that form. The owner sees who opened it and when.",
             "The app never puts it in an email, text message, report, download or AI feature.",
-            "It is deleted when the filing is done or withdrawn, and no later than 30 days after you entered it. Encrypted backups can hold a copy until they expire."
+            "It is deleted when the filing is done or withdrawn, and no later than 30 days after it was entered. We keep only the person’s name, the purpose and the dates. Encrypted backups can hold a copy until they expire."
           ]
         },
         {
