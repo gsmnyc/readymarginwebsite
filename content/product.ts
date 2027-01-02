@@ -1,6 +1,6 @@
 import type { Page } from "@/lib/content";
 
-export const dashboardUrl = "https://ready-margin-sbos-review.gsm-consulta-8479.chatgpt.site/";
+export const signUpUrl = "https://app.readymargin.com/sign-up";
 export const productDisclosure = "The public demo uses sample records. Banking and payroll providers are not connected.";
 
 export const productShots = {
